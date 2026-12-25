@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Toolkit Pro - Study & College Helper</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <div>
+                <h1>🎓 Student Toolkit Pro</h1>
+                <p>SGPA, Attendance, Pomodoro Timer, Notes & Checklist</p>
+            </div>
+            <button id="darkModeBtn" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <!-- 1. Pomodoro Study Timer -->
+        <div class="card">
+            <h2>⏱️ Pomodoro Study Timer</h2>
+            <p>25 minute focus study, 5 minute break:</p>
+            <div class="timer-display" id="timerDisplay">25:00</div>
+            <div class="btn-group">
+                <button onclick="startTimer()">Start</button>
+                <button onclick="pauseTimer()" class="secondary-btn">Pause</button>
+                <button onclick="resetTimer()" class="danger-btn">Reset</button>
+            </div>
+        </div>
+
+        <!-- 2. SGPA to Percentage Calculator -->
+        <div class="card">
+            <h2>📊 SGPA to Percentage</h2>
+            <p>Apna SGPA daalein (10-point scale):</p>
+            <input type="number" id="sgpaInput" step="0.01" placeholder="Jaise: 8.5">
+            <button onclick="calculatePercentage()">Calculate %</button>
+            <div class="result" id="sgpaResult"></div>
+        </div>
+
+        <!-- 3. 75% Attendance Calculator -->
+        <div class="card">
+            <h2>📅 75% Attendance Tracker</h2>
+            <p>Total Classes Hui:</p>
+            <input type="number" id="totalClasses" placeholder="Jaise: 40">
+            <p>Aapne Kitni Attend Ki:</p>
+            <input type="number" id="attendedClasses" placeholder="Jaise: 28">
+            <button onclick="checkAttendance()">Check Status</button>
+            <div class="result" id="attendanceResult"></div>
+        </div>
+
+        <!-- 4. Notes & Study Material Hub -->
+        <div class="card">
+            <h2>📚 BCA / College Study Notes</h2>
+            <p>Subject search karein aur notes download karein:</p>
+            <input type="text" id="noteSearch" onkeyup="filterNotes()" placeholder="Search: HTML, C#, DBMS, Networking...">
+            <ul id="notesList">
+                <li>
+                    <span><strong>Web Dev:</strong> HTML & CSS Cheat Sheet</span>
+                    <a href="notes/html-css-notes.pdf" download class="download-btn">Download</a>
+                </li>
+                <li>
+                    <span><strong>Programming:</strong> C# Basics & OOPs Notes</span>
+                    <a href="notes/csharp-notes.pdf" download class="download-btn">Download</a>
+                </li>
+                <li>
+                    <span><strong>Database:</strong> DBMS SQL Queries Guide</span>
+                    <a href="notes/dbms-notes.pdf" download class="download-btn">Download</a>
+                </li>
+                <li>
+                    <span><strong>Security:</strong> Cyber Security Unit 1-5</span>
+                    <a href="notes/cyber-notes.pdf" download class="download-btn">Download</a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- 5. Exam Revision Checklist -->
+        <div class="card">
+            <h2>📝 Exam Revision Checklist</h2>
+            <p>Apne topics ya tasks add karein:</p>
+            <div class="task-input">
+                <input type="text" id="taskInput" placeholder="Jaise: Unit 2 Notes padhna hai">
+                <button onclick="addTask()">Add</button>
+            </div>
+            <ul id="taskList"></ul>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>Made for Students | BCA Web Project</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
